@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — swap these per client site. Everything in
+ * components/ reads from these variables, so a new brand is a
+ * palette/radius swap here, not a rebuild of the components.
+ */
+:root {
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+  --color-surface: #f7f7f7;
+  --color-border: #e5e5e5;
+  --color-accent: #2563eb;
+  --color-accent-foreground: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #0a0a0a;
+    --color-foreground: #ededed;
+    --color-surface: #171717;
+    --color-border: #262626;
+  }
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Visible focus outline for keyboard users — don't remove for aesthetics */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
