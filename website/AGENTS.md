@@ -4,6 +4,16 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
+## Game shop template
+
+- Read `docs/GAME-SHOP.md` first. Shop-specific content lives in
+  `lib/shop-config.ts`; data (events, RSVPs, drops, inbox, subscribers,
+  members) in Neon via `lib/db.ts` + `lib/shop-data.ts`.
+- Always use parameterized queries (`query(text, [params])`), never string
+  concatenation with user input.
+- Admin server actions must call `requireAdmin()` first.
+- Local DB: `DATABASE_URL=pglite:./.pglite`.
+
 ## Evergreen Digital build conventions
 
 - Follow `docs/NEW-CLIENT-WORKFLOW.md`. Client builds should mostly be edits

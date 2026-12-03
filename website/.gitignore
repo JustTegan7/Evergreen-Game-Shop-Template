@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Lighthouse CI
 .lighthouseci
+
+# Local test database
+.pglite

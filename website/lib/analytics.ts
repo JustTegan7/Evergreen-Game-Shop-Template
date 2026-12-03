@@ -32,7 +32,22 @@ export function trackEvent(
  * See docs/MONTHLY-REPORT.md. Links use data-lead / data-lead-type instead
  * (handled by the click script in app/layout.tsx).
  */
-export type LeadType = "call" | "form" | "booking" | "email" | "directions" | "payment";
+export type LeadType =
+  | "call"
+  | "form"
+  | "booking"
+  | "email"
+  | "directions"
+  | "payment"
+  // Game shop template
+  | "rsvp"
+  | "drop_entry"
+  | "buylist"
+  | "space"
+  | "preorder"
+  | "membership"
+  | "signup"
+  | "store";
 
 export function trackLead(source: string, type: LeadType) {
   trackEvent("generate_lead", { lead_source: source, lead_type: type, site_id: siteConfig.clientSlug });

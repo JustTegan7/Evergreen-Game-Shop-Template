@@ -12,6 +12,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // PGlite (local test database) stays a runtime import, never bundled.
+  serverExternalPackages: ["@electric-sql/pglite"],
   async headers() {
     return [
       {
