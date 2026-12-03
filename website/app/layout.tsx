@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
 import "./globals.css";
 import { baseMetadata } from "../lib/seo";
 import { localBusinessSchema } from "../lib/structured-data";
 import { siteConfig } from "../lib/site-config";
+import { brandCss } from "../lib/brand";
+import { fontVariables } from "../lib/fonts";
 import { Header } from "../components/layout/Header";
 import { Footer } from "../components/layout/Footer";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = baseMetadata;
 
@@ -22,12 +18,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} h-full antialiased`}
+      className={`${fontVariables} h-full antialiased`}
     >
       <head>
+        <style dangerouslySetInnerHTML={{ __html: brandCss() }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema()) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema()).replace(/</g, "\\u003c") }}
         />
         {siteConfig.gaMeasurementId && (
           <>

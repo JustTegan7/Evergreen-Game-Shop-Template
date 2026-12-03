@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "../lib/site-config";
+import { brand } from "../lib/brand";
 
 // Auto-generated share image (the picture shown when the site's link is
 // shared on Facebook, iMessage, LinkedIn, etc). Built from site-config, so
@@ -24,7 +25,7 @@ export default function OpengraphImage() {
           color: "#ffffff",
         }}
       >
-        <div style={{ width: 96, height: 8, background: "#2563eb", marginBottom: 40 }} />
+        <div style={{ width: 96, height: 8, background: brand.colors.light.accent, marginBottom: 40 }} />
         <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05 }}>{siteConfig.businessName}</div>
         <div style={{ fontSize: 36, marginTop: 28, opacity: 0.75 }}>{siteConfig.tagline}</div>
         {siteConfig.phone && (

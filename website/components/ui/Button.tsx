@@ -3,7 +3,7 @@ import { ButtonHTMLAttributes, AnchorHTMLAttributes, ReactNode } from "react";
 type Variant = "primary" | "secondary";
 
 const base =
-  "inline-flex items-center justify-center rounded-md px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+  "inline-flex min-h-11 items-center justify-center rounded-[var(--radius)] px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
 const variants: Record<Variant, string> = {
   primary: "bg-[var(--color-accent)] text-[var(--color-accent-foreground)] hover:opacity-90",

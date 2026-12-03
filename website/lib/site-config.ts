@@ -1,4 +1,8 @@
+import type { BusinessType } from "./presets";
+import type { Faq, SectionKey, ServiceItem } from "./presets/types";
+
 // Single source of truth for site/business info.
+// Look and feel (colors, fonts, logo) lives in lib/brand.ts.
 // When starting a new client build from this template, fill this file in
 // FIRST — everything else (metadata, JSON-LD, footer, sitemap) reads from it.
 
@@ -12,6 +16,13 @@ const siteUrl =
     : "http://localhost:3000");
 
 export const siteConfig = {
+  // Kind of business. Picks the homepage sections, wording, sample content
+  // and Google business category from lib/presets/index.ts. Options:
+  // "general", "coffee-shop", "hair-salon", "trades", "auto-detailing",
+  // "church-nonprofit", "boutique", "restaurant", "game-hobby",
+  // "portfolio", "artist-photographer"
+  businessType: "general" as BusinessType,
+
   // Basics
   businessName: "Client Business Name",
   tagline: "Short one-line description of what they do",
@@ -54,6 +65,30 @@ export const siteConfig = {
     { quote: "Three reviews is plenty. Swap in new ones as they come in.", name: "Customer name", detail: "Google review" },
   ] as { quote: string; name: string; detail?: string }[],
   googleReviewsUrl: "", // link to the client's Google reviews, shown under the reviews
+
+  // Page content. Anything left undefined uses the preset's SAMPLE copy
+  // for this businessType (and the launch check will flag it). Fill these
+  // in with the client's real content.
+  content: {
+    hero: undefined as { eyebrow: string; headline: string; subhead: string } | undefined,
+    cta: undefined as { label: string; href: string } | undefined,
+    services: undefined as { heading: string; description: string; items: ServiceItem[] } | undefined,
+    faqs: undefined as Faq[] | undefined,
+    about: undefined as { heading: string; body: string } | undefined,
+    // Reorder or remove homepage sections (hero is always first).
+    sections: undefined as SectionKey[] | undefined,
+  },
+
+  // Photos (files in public/images/). Empty lists show labeled placeholder tiles.
+  gallery: [] as { src: string; alt: string }[],
+  beforeAfter: [] as { before: string; after: string; alt: string; caption?: string }[],
+
+  // Online booking link (Juniper, Square, Calendly...). Blank = the booking
+  // section sends people to the contact form instead.
+  bookingUrl: "",
+
+  // What the map shows. Blank = uses the street address, then the service area.
+  mapQuery: "",
 
   // Social — used for JSON-LD `sameAs` and footer links. Leave blank to omit.
   social: {

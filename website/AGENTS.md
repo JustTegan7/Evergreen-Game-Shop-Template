@@ -6,6 +6,10 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Evergreen Digital build conventions
 
+- Follow `docs/NEW-CLIENT-WORKFLOW.md`. Client builds should mostly be edits
+  to `lib/site-config.ts` (business info, `businessType`, `content`) and
+  `lib/brand.ts` (colors, radius, logo) + `lib/fonts.ts`. Override preset copy via
+  `siteConfig.content`; never edit `lib/presets/` for a single client.
 - Fill in `lib/site-config.ts` FIRST for any new client build — metadata, JSON-LD,
   and the footer all read from it. Don't hardcode business name/contact info
   in individual components.

@@ -21,7 +21,6 @@ export function EvergreenCredit({ className = "" }: { className?: string }) {
       href={href}
       target="_blank"
       rel="noopener"
-      aria-label="Website by Evergreen Digital"
       className={`inline-flex items-center gap-[5px] text-xs leading-none no-underline opacity-65 transition-opacity hover:opacity-100 focus-visible:opacity-100 ${className}`}
     >
       <span>Site by</span>

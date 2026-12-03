@@ -1,14 +1,26 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "./Container";
 import { siteConfig } from "../../lib/site-config";
 import { CallLink } from "../CallLink";
+import { brand } from "../../lib/brand";
+import { content } from "../../lib/content";
+import type { SectionKey } from "../../lib/presets/types";
 
+// Nav is built from the homepage sections actually on the page.
+const navLabels: Partial<Record<SectionKey, string>> = {
+  services: "Services",
+  gallery: "Gallery",
+  reviews: "Reviews",
+  faq: "FAQ",
+  about: "About",
+  contact: "Contact",
+};
+// Up to 4 links plus Contact, which always stays in the menu.
 const navLinks = [
-  { href: "#services", label: "Services" },
-  { href: "#reviews", label: "Reviews" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
-];
+  ...content.sections.filter((k) => navLabels[k] && k !== "contact").slice(0, 4),
+  ...content.sections.filter((k) => k === "contact"),
+].map((k) => ({ href: `#${k}`, label: navLabels[k]! }));
 
 // Server component on purpose: no React state, so it ships zero JS.
 // The mobile menu is a native <details>; the click script in app/layout.tsx
@@ -18,7 +30,18 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-background)]/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between">
         <Link href="/" className="font-semibold tracking-tight text-[var(--color-foreground)]">
-          {siteConfig.businessName}
+          {brand.logo.src ? (
+            <Image
+              src={brand.logo.src}
+              alt={brand.logo.alt || siteConfig.businessName}
+              width={brand.logo.width}
+              height={brand.logo.height}
+              priority
+              className="h-9 w-auto"
+            />
+          ) : (
+            siteConfig.businessName
+          )}
         </Link>
 
         <nav className="hidden gap-8 md:flex" aria-label="Primary">

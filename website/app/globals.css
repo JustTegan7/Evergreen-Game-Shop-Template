@@ -1,38 +1,40 @@
 @import "tailwindcss";
 
 /*
- * Design tokens — swap these per client site. Everything in
- * components/ reads from these variables, so a new brand is a
- * palette/radius swap here, not a rebuild of the components.
+ * Colors and radius come from lib/brand.ts, fonts from lib/fonts.ts (injected into <head>
+ * by app/layout.tsx). Don't hardcode brand colors here; change brand.ts.
+ * Components read these variables, so a new brand is a brand.ts edit,
+ * not a rebuild of the components.
  */
-:root {
-  --color-background: #ffffff;
-  --color-foreground: #171717;
-  --color-surface: #f7f7f7;
-  --color-border: #e5e5e5;
-  --color-accent: #2563eb;
-  --color-accent-foreground: #ffffff;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #0a0a0a;
-    --color-foreground: #ededed;
-    --color-surface: #171717;
-    --color-border: #262626;
-  }
-}
 
 @theme inline {
   --color-background: var(--color-background);
   --color-foreground: var(--color-foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-body);
 }
 
 body {
   background: var(--color-background);
   color: var(--color-foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+/* Headings use the heading font from lib/fonts.ts (same as body unless set). */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading, var(--font-body)), Arial, Helvetica, sans-serif;
+}
+
+/* Smooth in-page jumps, offset so the sticky header doesn't cover headings. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Visible focus outline for keyboard users — don't remove for aesthetics */

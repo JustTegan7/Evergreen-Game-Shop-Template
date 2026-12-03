@@ -1,4 +1,5 @@
 import { siteConfig } from "./site-config";
+import { content } from "./content";
 
 /**
  * Builds LocalBusiness JSON-LD. Render it once in the root layout via:
@@ -8,18 +9,30 @@ import { siteConfig } from "./site-config";
  *     dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema()) }}
  *   />
  *
- * Swap "LocalBusiness" for a more specific type (e.g. "HomeAndConstructionBusiness",
- * "HairSalon", "AutoRepair") when the client's industry has a matching schema.org type —
- * more specific types tend to help search engines understand the business faster.
+ * The @type comes from the business-type preset (e.g. "HairSalon",
+ * "CafeOrCoffeeShop"), since specific types help Google understand the
+ * business faster. Portfolio presets use Person markup instead.
  */
 export function localBusinessSchema() {
   const hasStreetAddress = Boolean(siteConfig.address.street);
 
   const sameAs = Object.values(siteConfig.social).filter(Boolean);
 
+  if (content.preset.schemaType === "Person") {
+    return {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: siteConfig.businessName,
+      description: siteConfig.defaultDescription,
+      url: siteConfig.url,
+      ...(siteConfig.email ? { email: siteConfig.email } : {}),
+      ...(sameAs.length ? { sameAs } : {}),
+    };
+  }
+
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": content.preset.schemaType,
     name: siteConfig.businessName,
     description: siteConfig.defaultDescription,
     url: siteConfig.url,
@@ -50,5 +63,18 @@ export function localBusinessSchema() {
         }
       : {}),
     ...(sameAs.length ? { sameAs } : {}),
+  };
+}
+
+/** FAQPage markup for the FAQ section (helps Google and AI search answers). */
+export function faqSchema(faqs: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   };
 }
