@@ -4,6 +4,10 @@ import { formatTime } from "../../lib/format";
 import { CallLink } from "../CallLink";
 import { EvergreenCredit } from "../EvergreenCredit";
 import { paymentUrl } from "../../lib/integrations";
+import { mainNav, moreNav } from "../../lib/nav";
+import { shopConfig } from "../../lib/shop-config";
+import { SubscribeForm } from "../shop/SubscribeForm";
+import { mapQuery } from "../../lib/content";
 
 export function Footer() {
   const socialLinks = Object.entries(siteConfig.social).filter(([, url]) => url);
@@ -11,9 +15,21 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[var(--color-border)]">
-      <Container className="flex flex-col gap-6 py-10 md:flex-row md:items-start md:justify-between">
+      <Container className="grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-semibold [overflow-wrap:anywhere] text-[var(--color-foreground)]">{siteConfig.businessName}</p>
+          {siteConfig.address.street && (
+            <a
+              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapQuery())}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-lead="footer_directions"
+              data-lead-type="directions"
+              className="mt-1 block text-sm text-[var(--color-foreground)]/70 underline"
+            >
+              {siteConfig.address.street}, {siteConfig.address.city}, {siteConfig.address.state} {siteConfig.address.postalCode}
+            </a>
+          )}
           {siteConfig.serviceArea.length > 0 && (
             <p className="mt-1 text-sm text-[var(--color-foreground)]/70">
               Serving {siteConfig.serviceArea.join(", ")}
@@ -51,6 +67,26 @@ export function Footer() {
           </div>
         )}
 
+        <nav aria-label="Pages" className="text-sm">
+          <p className="font-semibold text-[var(--color-foreground)]">Shop</p>
+          <ul className="mt-1 grid grid-cols-2 gap-x-4 gap-y-1 text-[var(--color-foreground)]/70 sm:grid-cols-1">
+            {[...mainNav, ...moreNav].map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="inline-block py-0.5 hover:underline">{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex flex-col gap-4">
+          <SubscribeForm source="footer" id="footer-subscribe" />
+          {shopConfig.discordUrl && (
+            <a href={shopConfig.discordUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold underline">
+              Join our Discord
+            </a>
+          )}
+        </div>
+
         {socialLinks.length > 0 && (
           <nav aria-label="Social" className="flex gap-4 text-sm">
             {socialLinks.map(([name, url]) => (
@@ -71,6 +107,10 @@ export function Footer() {
           ·{" "}
           <a href="/terms" className="underline">
             Terms
+          </a>{" "}
+          ·{" "}
+          <a href="/accessibility" className="underline">
+            Accessibility
           </a>
         </p>
         <EvergreenCredit className="text-[var(--color-foreground)]" />

@@ -8,7 +8,7 @@ One GA4 event, `generate_lead`, with three parameters:
 
 | Parameter | Values | Example |
 |---|---|---|
-| `lead_type` | `call` `form` `booking` `email` `directions` `payment` | `call` |
+| `lead_type` | `call` `form` `booking` `email` `directions` `payment` (game shop adds `rsvp` `drop_entry` `buylist` `space` `preorder` `membership` `signup` `store`) | `call` |
 | `lead_source` | which button or link | `header_call`, `footer_call`, `contact_form`, `booking_section`, `map_directions`, `footer_email`, `footer_pay` |
 | `site_id` | `clientSlug` from site-config | `tatas-mexican` |
 

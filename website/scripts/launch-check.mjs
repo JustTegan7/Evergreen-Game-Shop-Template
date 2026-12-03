@@ -55,6 +55,13 @@ const placeholders = [
 ].filter((p) => text.includes(p));
 check(!placeholders.length, "No template placeholder text", `Still on the page: ${placeholders.map((p) => `"${p}"`).join(", ")}`);
 
+// Game shop: sample events / missing links render with data-sample="true".
+const pages = ["index", "events", "preorders", "shop", "membership", "gift-cards"]
+  .map((n) => join(root, `.next/server/app/${n}.html`))
+  .filter((p) => existsSync(p));
+const samplePages = pages.filter((p) => readFileSync(p, "utf8").includes('data-sample="true"')).map((p) => "/" + p.split("/").pop().replace(".html", "").replace("index", ""));
+check(!samplePages.length, "No sample events or missing shop links", `Sample content on: ${samplePages.join(", ")}. Add real events in /admin and links in lib/shop-config.ts`);
+
 const sample = meta("evergreen:sample-content");
 check(!sample, "All content filled in (no preset sample copy)", `Using sample copy for: ${sample}. Fill these in under content in lib/site-config.ts`);
 

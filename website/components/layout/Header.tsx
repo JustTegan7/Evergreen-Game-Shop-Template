@@ -4,23 +4,7 @@ import { Container } from "./Container";
 import { siteConfig } from "../../lib/site-config";
 import { CallLink } from "../CallLink";
 import { brand } from "../../lib/brand";
-import { content } from "../../lib/content";
-import type { SectionKey } from "../../lib/presets/types";
-
-// Nav is built from the homepage sections actually on the page.
-const navLabels: Partial<Record<SectionKey, string>> = {
-  services: "Services",
-  gallery: "Gallery",
-  reviews: "Reviews",
-  faq: "FAQ",
-  about: "About",
-  contact: "Contact",
-};
-// Up to 4 links plus Contact, which always stays in the menu.
-const navLinks = [
-  ...content.sections.filter((k) => navLabels[k] && k !== "contact").slice(0, 4),
-  ...content.sections.filter((k) => k === "contact"),
-].map((k) => ({ href: `#${k}`, label: navLabels[k]! }));
+import { mainNav, moreNav } from "../../lib/nav";
 
 // Server component on purpose: no React state, so it ships zero JS.
 // The mobile menu is a native <details>; the click script in app/layout.tsx
@@ -44,15 +28,15 @@ export function Header() {
           )}
         </Link>
 
-        <nav className="hidden gap-8 md:flex" aria-label="Primary">
-          {navLinks.map((link) => (
-            <a
+        <nav className="hidden gap-6 lg:flex" aria-label="Primary">
+          {mainNav.map((link) => (
+            <Link
               key={link.href}
               href={link.href}
               className="text-sm text-[var(--color-foreground)]/80 transition-colors hover:text-[var(--color-foreground)]"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -61,11 +45,11 @@ export function Header() {
             source="header_call"
             className="press inline-flex min-h-11 items-center rounded-[var(--radius)] bg-[var(--color-accent)] px-4 text-sm font-semibold whitespace-nowrap text-[var(--color-accent-foreground)]"
           >
-            <span className="sm:hidden">Call</span>
-            <span className="hidden sm:inline">Call {siteConfig.phone}</span>
+            <span className="xl:hidden">Call</span>
+            <span className="hidden xl:inline">Call {siteConfig.phone}</span>
           </CallLink>
 
-          <details data-menu className="group md:hidden">
+          <details data-menu className="group lg:hidden">
             <summary
               className="press flex h-11 w-11 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden"
               aria-label="Menu"
@@ -81,10 +65,10 @@ export function Header() {
               className="absolute inset-x-0 top-16 border-b border-t border-[var(--color-border)] bg-[var(--color-background)]"
             >
               <Container className="flex flex-col py-2">
-                {navLinks.map((link) => (
-                  <a key={link.href} href={link.href} className="py-3 text-base">
+                {[...mainNav, ...moreNav].map((link) => (
+                  <Link key={link.href} href={link.href} className="py-3 text-base">
                     {link.label}
-                  </a>
+                  </Link>
                 ))}
               </Container>
             </nav>

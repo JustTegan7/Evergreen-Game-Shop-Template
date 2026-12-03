@@ -36,6 +36,10 @@ body {
   padding-right: env(safe-area-inset-right);
   padding-bottom: env(safe-area-inset-bottom);
 }
+/* Checkboxes, radios and range sliders use the brand accent. */
+:root {
+  accent-color: var(--color-accent);
+}
 /* 16px+ inputs stop iPhones zooming in when a field is tapped. */
 input,
 textarea,
@@ -55,11 +59,20 @@ summary,
   -webkit-user-select: none;
 }
 
+/* Game shop: room for the sticky mobile action bar (components/shop/ActionBar). */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* Headings use the heading font from lib/fonts.ts (same as body unless set). */
 h1,
 h2,
 h3 {
   font-family: var(--font-heading, var(--font-body)), Arial, Helvetica, sans-serif;
+  /* Long product/business names wrap instead of pushing the page sideways. */
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Press feedback ---------- */

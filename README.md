@@ -1,4 +1,16 @@
-# Evergreen Digital Website Template
+# Evergreen Game Shop Template
+
+Evergreen Digital's template for game, card and hobby shops: events with
+RSVP and seats left, preorders and fair drops, buylist, Book the Space,
+memberships, and an owner admin. **Start with [`docs/GAME-SHOP.md`](docs/GAME-SHOP.md).**
+
+Built on the Evergreen Digital Website Template (everything below still
+applies). To pull future base upgrades:
+`git remote add base https://github.com/JustTegan7/Evergreen-Digital-Website-Template && git fetch base && git merge base/main`
+
+---
+
+# Base: Evergreen Digital Website Template
 
 The shared starting point for every Evergreen Digital client site. Next.js
 16 (App Router) + React 19 + TypeScript + Tailwind 4. No database by

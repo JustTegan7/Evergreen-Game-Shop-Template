@@ -8,6 +8,7 @@ import { brand, brandCss } from "../lib/brand";
 import { fontVariables } from "../lib/fonts";
 import { Header } from "../components/layout/Header";
 import { Footer } from "../components/layout/Footer";
+import { ActionBar } from "../components/shop/ActionBar";
 
 export const metadata: Metadata = baseMetadata;
 
@@ -73,6 +74,7 @@ gtag('config', '${siteConfig.gaMeasurementId}');`,
           {children}
         </main>
         <Footer />
+        <ActionBar />
         {/* One tiny delegated listener instead of hydrating components:
             closes the mobile menu after a tap, and fires the GA4
             generate_lead event (same shape as trackLead in lib/analytics.ts)

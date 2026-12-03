@@ -6,29 +6,23 @@
  */
 export const brand = {
   colors: {
+    // Game shop default: one dark look (works well for TCG shops, per the
+    // playbook). Swap in the shop's own colors per client.
     light: {
-      background: "#ffffff",
-      foreground: "#171717",
-      surface: "#f7f7f7",
-      border: "#e5e5e5",
-      accent: "#2563eb",
-      accentForeground: "#ffffff",
+      background: "#0f1117",
+      foreground: "#f4f4f5",
+      surface: "#181b24",
+      border: "#2c3140",
+      accent: "#f5b301",
+      accentForeground: "#111111",
     },
-    // Set dark to null to keep the light colors even when a visitor's phone
-    // is in dark mode (best for brands built around one look).
-    dark: {
-      background: "#0a0a0a",
-      foreground: "#ededed",
-      surface: "#171717",
-      border: "#262626",
-      accent: "#3b82f6",
-      accentForeground: "#ffffff",
-    } as Palette | null,
+    // null = same look whether the visitor's phone is in light or dark mode.
+    dark: null as Palette | null,
   },
 
   // Corner roundness for buttons, cards and inputs: "0px" square, "6px" soft,
   // "12px" friendly, "999px" pill buttons (cards cap at 24px).
-  radius: "6px",
+  radius: "10px",
 
   // Logo in public/ (SVG or PNG). Leave src blank to show the business name
   // as text. width/height are the file's real size, used to avoid layout jump.
@@ -50,11 +44,18 @@ export type Palette = {
 const vars = (p: Palette) =>
   `--color-background:${p.background};--color-foreground:${p.foreground};--color-surface:${p.surface};--color-border:${p.border};--color-accent:${p.accent};--color-accent-foreground:${p.accentForeground};`;
 
+/** True for dark hex colors, so form controls match a dark-only brand. */
+function isDark(hex: string) {
+  const n = parseInt(hex.replace("#", "").padEnd(6, "0").slice(0, 6), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 128;
+}
+
 /** CSS injected in <head> by app/layout.tsx. */
 export function brandCss() {
   const { light, dark } = brand.colors;
   return (
-    `:root{${vars(light)}--radius:${brand.radius};color-scheme:${dark ? "light dark" : "light"}}` +
+    `:root{${vars(light)}--radius:${brand.radius};color-scheme:${dark ? "light dark" : isDark(light.background) ? "dark" : "light"}}` +
     (dark ? `@media (prefers-color-scheme: dark){:root{${vars(dark)}}}` : "")
   );
 }

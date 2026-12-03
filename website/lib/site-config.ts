@@ -21,7 +21,7 @@ export const siteConfig = {
   // "general", "coffee-shop", "hair-salon", "trades", "auto-detailing",
   // "church-nonprofit", "boutique", "restaurant", "game-hobby",
   // "portfolio", "artist-photographer"
-  businessType: "general" as BusinessType,
+  businessType: "game-hobby" as BusinessType,
 
   // Basics
   businessName: "Client Business Name",
@@ -42,6 +42,8 @@ export const siteConfig = {
     postalCode: "",
   },
   serviceArea: [] as string[], // e.g. ["Snohomish County, WA"]
+  // Game shops have a storefront: fill in the street address above so maps,
+  // directions and Google all point to the door.
 
   // Hours: shown in the footer and sent to Google in the JSON-LD.
   // Use 24h times. For appointment-only businesses, set hours to [] and

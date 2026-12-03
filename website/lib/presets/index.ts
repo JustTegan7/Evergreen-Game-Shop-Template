@@ -237,29 +237,30 @@ export const presets = {
   "game-hobby": {
     label: "Game & Hobby Store",
     schemaType: "HobbyShop",
-    cta: { label: "See events", href: "#services" },
+    cta: { label: "See events", href: "/events" },
     hero: {
       eyebrow: "Games · Cards · Community",
-      headline: "Your local spot to play, trade and hang out",
-      subhead: "Video games, trading cards, tabletop and weekly events. Buy, sell and trade in store.",
+      headline: "Your table is waiting",
+      subhead: "Weekly events for every skill level, a room full of players, and fair prices on cards and games. Come play.",
     },
     services: {
       heading: "What's in store",
       description: "Something for every kind of player.",
       items: [
-        { name: "Buy, sell & trade", description: "Fair trade-in values on games, consoles and cards." },
-        { name: "Weekly events", description: "Tournaments and game nights. Replace with the schedule." },
-        { name: "Repairs", description: "Console and controller repairs. Replace with details." },
+        { name: "Weekly events", description: "Tournaments, leagues and learn-to-play nights." },
+        { name: "Buy, sell & trade", description: "Fair trade-in values, cash or store credit." },
+        { name: "Play space", description: "Open tables whenever we're open." },
       ],
     },
     faqs: [
-      { q: "How do trade-ins work?", a: "Bring your items in and we'll make you an offer on the spot, cash or store credit." },
-      { q: "Do I need to sign up for events?", a: "Replace with event sign-up details and entry fees." },
-      { q: "Can I check if you have something in stock?", a: "Call or message us and we'll check for you." },
+      { q: "I've never played. Can I still come?", a: "Yes. Learn-to-play nights are free, we lend you a deck, and events marked Beginner friendly are made for new players." },
+      { q: "Do you buy cards and games?", a: "Yes. We pay cash or store credit (credit pays more). See the Sell to Us page for how it works." },
+      { q: "How do hot releases work?", a: "For high-demand releases we run a fair drop: one entry per person online, members and regulars drawn first. It keeps product with real players." },
+      { q: "Can I book the space for a party?", a: "Yes. Birthday parties, D&D tables and private tournaments. See Book the Space for packages." },
     ],
     about: { heading: "Built by players", body: "Replace with the shop's story and community." },
     sections: ["services", "gallery", "reviews", "faq", "map", "contact"],
-    suggestedPages: ["Home", "Events", "Trade-Ins", "Repairs", "About", "Contact"],
+    suggestedPages: ["Home", "Events", "Preorders", "Shop", "Sell to Us", "Book the Space", "Membership", "New Players", "Visit"],
   },
 
   portfolio: {
