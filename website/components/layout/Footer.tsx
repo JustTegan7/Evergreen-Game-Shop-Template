@@ -2,6 +2,7 @@ import { Container } from "./Container";
 import { siteConfig } from "../../lib/site-config";
 import { formatTime } from "../../lib/format";
 import { CallLink } from "../CallLink";
+import { EvergreenCredit } from "../EvergreenCredit";
 
 export function Footer() {
   const socialLinks = Object.entries(siteConfig.social).filter(([, url]) => url);
@@ -51,15 +52,18 @@ export function Footer() {
         )}
       </Container>
 
-      <Container className="border-t border-[var(--color-border)] py-4 text-xs text-[var(--color-foreground)]/60">
-        © {year} {siteConfig.businessName}. All rights reserved. ·{" "}
-        <a href="/privacy" className="underline">
-          Privacy
-        </a>{" "}
-        ·{" "}
-        <a href="/terms" className="underline">
-          Terms
-        </a>
+      <Container className="flex flex-col gap-3 border-t border-[var(--color-border)] py-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs text-[var(--color-foreground)]/60">
+          © {year} {siteConfig.businessName}. All rights reserved. ·{" "}
+          <a href="/privacy" className="underline">
+            Privacy
+          </a>{" "}
+          ·{" "}
+          <a href="/terms" className="underline">
+            Terms
+          </a>
+        </p>
+        <EvergreenCredit className="text-[var(--color-foreground)]" />
       </Container>
     </footer>
   );

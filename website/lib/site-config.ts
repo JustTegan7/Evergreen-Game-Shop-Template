@@ -76,6 +76,12 @@ export const siteConfig = {
   ogImage: "",
   locale: "en_US",
 
+  // Evergreen footer credit ("Site by Evergreen Digital", bottom right).
+  // clientSlug labels this site in Evergreen's GA4 (e.g. "barclays-salon").
+  // Mention the credit in the client agreement; remove only on request.
+  showEvergreenCredit: true,
+  clientSlug: "client-site",
+
   // Analytics
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "",
 };
