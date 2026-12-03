@@ -4,10 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { Container } from "./Container";
 import { siteConfig } from "../../lib/site-config";
+import { CallLink } from "../CallLink";
 
 const navLinks = [
-  { href: "#work", label: "Work" },
   { href: "#services", label: "Services" },
+  { href: "#reviews", label: "Reviews" },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
@@ -34,6 +35,14 @@ export function Header() {
           ))}
         </nav>
 
+        <div className="flex items-center gap-4">
+        <CallLink
+          source="header_call"
+          className="rounded-md bg-[var(--color-accent)] px-4 py-2 text-sm font-semibold text-[var(--color-accent-foreground)]"
+        >
+          <span className="sm:hidden">Call</span>
+          <span className="hidden sm:inline">Call {siteConfig.phone}</span>
+        </CallLink>
         <button
           type="button"
           className="md:hidden"
@@ -46,6 +55,7 @@ export function Header() {
           <span className="mt-1.5 block h-0.5 w-6 bg-[var(--color-foreground)]" />
           <span className="mt-1.5 block h-0.5 w-6 bg-[var(--color-foreground)]" />
         </button>
+        </div>
       </Container>
 
       {open && (

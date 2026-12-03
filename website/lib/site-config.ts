@@ -2,14 +2,25 @@
 // When starting a new client build from this template, fill this file in
 // FIRST — everything else (metadata, JSON-LD, footer, sitemap) reads from it.
 
+// Live web address. Set NEXT_PUBLIC_SITE_URL once the client's real domain
+// is connected. Until then it falls back to the Vercel production address,
+// so canonical tags, the sitemap and the address visitors see all match.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const siteConfig = {
   // Basics
   businessName: "Client Business Name",
   tagline: "Short one-line description of what they do",
-  url: "https://example.com", // no trailing slash
+  url: siteUrl.replace(/\/$/, ""), // no trailing slash
 
   // Contact
-  phone: "", // E.164-ish display format, e.g. "(555) 123-4567"
+  // Shown as a tap-to-call button in the header and in the footer.
+  // 555-01xx is a reserved fake number: REPLACE with the client's real one.
+  phone: "(555) 555-0123",
   email: "",
   address: {
     // Leave street/city/postal blank for a pure service-area business
@@ -20,6 +31,29 @@ export const siteConfig = {
     postalCode: "",
   },
   serviceArea: [] as string[], // e.g. ["Snohomish County, WA"]
+
+  // Hours: shown in the footer and sent to Google in the JSON-LD.
+  // Use 24h times. For appointment-only businesses, set hours to [] and
+  // fill hoursNote instead (e.g. "By appointment").
+  hours: [
+    {
+      label: "Mon to Fri",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "17:00",
+    },
+    { label: "Sat", dayOfWeek: ["Saturday"], opens: "10:00", closes: "14:00" },
+  ],
+  hoursNote: "", // e.g. "By appointment" or "Closed Sundays"
+
+  // Reviews: paste real Google reviews here (with the customer's okay).
+  // Placeholders below are obviously fake on purpose so they never ship.
+  reviews: [
+    { quote: "Replace with a real customer review from Google.", name: "Customer name", detail: "Google review" },
+    { quote: "Short, specific reviews work best. Mention the service and the result.", name: "Customer name", detail: "Google review" },
+    { quote: "Three reviews is plenty. Swap in new ones as they come in.", name: "Customer name", detail: "Google review" },
+  ] as { quote: string; name: string; detail?: string }[],
+  googleReviewsUrl: "", // link to the client's Google reviews, shown under the reviews
 
   // Social — used for JSON-LD `sameAs` and footer links. Leave blank to omit.
   social: {
@@ -36,7 +70,10 @@ export const siteConfig = {
   titleTemplate: "%s | Client Business Name",
   defaultDescription:
     "Replace with a real 150–160 character description. This is what shows in Google search results, so make it count.",
-  ogImage: "/og-image.png", // 1200x630, swap per client
+  // Leave blank to use the auto-generated share image (app/opengraph-image.tsx,
+  // built from businessName + tagline). Set to e.g. "/og-image.png" to use a
+  // custom 1200x630 image placed in public/.
+  ogImage: "",
   locale: "en_US",
 
   // Analytics

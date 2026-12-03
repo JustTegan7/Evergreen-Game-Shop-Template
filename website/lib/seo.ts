@@ -25,13 +25,13 @@ export const baseMetadata: Metadata = {
     siteName: siteConfig.businessName,
     title: siteConfig.defaultTitle,
     description: siteConfig.defaultDescription,
-    images: [{ url: siteConfig.ogImage, width: 1200, height: 630 }],
+    ...(siteConfig.ogImage ? { images: [{ url: siteConfig.ogImage, width: 1200, height: 630 }] } : {}),
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.defaultTitle,
     description: siteConfig.defaultDescription,
-    images: [siteConfig.ogImage],
+    ...(siteConfig.ogImage ? { images: [siteConfig.ogImage] } : {}),
   },
   robots: {
     index: true,
