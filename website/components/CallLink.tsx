@@ -1,11 +1,12 @@
-"use client";
-
 import { ReactNode } from "react";
 import { siteConfig } from "../lib/site-config";
 import { telHref } from "../lib/format";
-import { trackLead } from "../lib/analytics";
 
-/** Tap-to-call link that also fires the GA4 lead event. */
+/**
+ * Tap-to-call link. Plain HTML (no client JS): the `data-lead` attribute is
+ * picked up by the small click script in app/layout.tsx, which fires the
+ * GA4 generate_lead event, same as trackLead().
+ */
 export function CallLink({
   source,
   className = "",
@@ -17,7 +18,7 @@ export function CallLink({
 }) {
   if (!siteConfig.phone) return null;
   return (
-    <a href={telHref(siteConfig.phone)} className={className} onClick={() => trackLead(source)}>
+    <a href={telHref(siteConfig.phone)} className={className} data-lead={source}>
       {children ?? siteConfig.phone}
     </a>
   );

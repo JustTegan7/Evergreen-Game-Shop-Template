@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import { baseMetadata } from "../lib/seo";
 import { localBusinessSchema } from "../lib/structured-data";
@@ -9,11 +9,6 @@ import { Footer } from "../components/layout/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -27,7 +22,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} h-full antialiased`}
     >
       <head>
         <script
@@ -63,6 +58,14 @@ gtag('config', '${siteConfig.gaMeasurementId}');`,
           {children}
         </main>
         <Footer />
+        {/* One tiny delegated listener instead of hydrating components:
+            fires the GA4 lead event for any link with data-lead (tap-to-call,
+            booking buttons) and closes the mobile menu after a tap. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var s=a.getAttribute("data-lead");if(s&&window.gtag)window.gtag("event","generate_lead",{lead_source:s});var d=a.closest("details[data-menu]");if(d)d.open=false;});`,
+          }}
+        />
       </body>
     </html>
   );
