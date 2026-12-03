@@ -39,6 +39,16 @@ export function localBusinessSchema() {
     ...(siteConfig.serviceArea.length
       ? { areaServed: siteConfig.serviceArea }
       : {}),
+    ...(siteConfig.hours.length
+      ? {
+          openingHoursSpecification: siteConfig.hours.map((h) => ({
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: h.dayOfWeek,
+            opens: h.opens,
+            closes: h.closes,
+          })),
+        }
+      : {}),
     ...(sameAs.length ? { sameAs } : {}),
   };
 }

@@ -1,5 +1,7 @@
 import { Container } from "./Container";
 import { siteConfig } from "../../lib/site-config";
+import { formatTime } from "../../lib/format";
+import { CallLink } from "../CallLink";
 
 export function Footer() {
   const socialLinks = Object.entries(siteConfig.social).filter(([, url]) => url);
@@ -16,10 +18,27 @@ export function Footer() {
             </p>
           )}
           <div className="mt-2 flex flex-col gap-1 text-sm text-[var(--color-foreground)]/70">
-            {siteConfig.phone && <a href={`tel:${siteConfig.phone}`}>{siteConfig.phone}</a>}
+            <CallLink source="footer_call" />
             {siteConfig.email && <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>}
           </div>
         </div>
+
+        {(siteConfig.hours.length > 0 || siteConfig.hoursNote) && (
+          <div className="text-sm">
+            <p className="font-semibold text-[var(--color-foreground)]">Hours</p>
+            <dl className="mt-1 grid grid-cols-[auto_auto] gap-x-4 gap-y-1 text-[var(--color-foreground)]/70">
+              {siteConfig.hours.map((h) => (
+                <div key={h.label} className="contents">
+                  <dt>{h.label}</dt>
+                  <dd className="whitespace-nowrap">
+                    {formatTime(h.opens)} to {formatTime(h.closes)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {siteConfig.hoursNote && <p className="mt-1 text-[var(--color-foreground)]/70">{siteConfig.hoursNote}</p>}
+          </div>
+        )}
 
         {socialLinks.length > 0 && (
           <nav aria-label="Social" className="flex gap-4 text-sm">

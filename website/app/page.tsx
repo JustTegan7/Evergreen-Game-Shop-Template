@@ -3,6 +3,7 @@ import { Section } from "../components/sections/Section";
 import { Card } from "../components/ui/Card";
 import { ButtonLink } from "../components/ui/Button";
 import { ContactForm } from "../components/ContactForm";
+import { Reviews } from "../components/sections/Reviews";
 
 // This page is the "basic front end" starting point — swap the copy,
 // add/remove sections, but keep using Section/Hero/Card so every
@@ -36,6 +37,8 @@ export default function Home() {
           ))}
         </div>
       </Section>
+
+      <Reviews />
 
       <Section id="about" eyebrow="About" heading="Why choose us">
         <p className="mx-auto max-w-2xl text-center text-[var(--color-foreground)]/70">
