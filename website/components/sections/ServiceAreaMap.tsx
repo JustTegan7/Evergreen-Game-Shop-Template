@@ -36,7 +36,8 @@ export function ServiceAreaMap() {
             target="_blank"
             rel="noopener noreferrer"
             variant="secondary"
-            data-lead="directions"
+            data-lead="map_directions"
+            data-lead-type="directions"
           >
             Get directions
           </ButtonLink>

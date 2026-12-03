@@ -7,6 +7,7 @@ export type SectionKey =
   | "faq"
   | "about"
   | "map"
+  | "payments"
   | "contact";
 
 export type ServiceItem = { name: string; description: string; price?: string };

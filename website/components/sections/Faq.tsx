@@ -11,9 +11,9 @@ export function Faq() {
       <div className="mx-auto max-w-2xl divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
         {faqs.map((f) => (
           <details key={f.q} className="group">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium [&::-webkit-details-marker]:hidden">
+            <summary className="press flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium [&::-webkit-details-marker]:hidden">
               {f.q}
-              <span aria-hidden="true" className="shrink-0 text-xl leading-none text-[var(--color-accent)] transition-transform group-open:rotate-45">
+              <span aria-hidden="true" className="shrink-0 text-xl leading-none text-[var(--color-accent)] transition-transform duration-200 ease-[var(--ease-out)] group-open:rotate-45">
                 +
               </span>
             </summary>

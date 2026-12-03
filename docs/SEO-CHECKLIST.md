@@ -20,6 +20,11 @@ what needs a manual pass from Karl/Tegan before or after launch.
 - [x] GA4 `generate_lead` event wired to the contact form and call/booking/directions links
 - [x] Contact form delivers leads (once env vars are set, see `.env.example`)
 
+## Run the launch check
+
+`npm run build && npm run launch-check` (also runs on every PR, with
+Lighthouse). On a client site it blocks merging while placeholders remain.
+
 ## Needs a manual pass — Claude can draft, but flag these for Karl/Tegan
 
 - [ ] **`lib/site-config.ts` accuracy** — business name, phone, address/service

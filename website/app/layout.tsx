@@ -1,14 +1,30 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { baseMetadata } from "../lib/seo";
 import { localBusinessSchema } from "../lib/structured-data";
 import { siteConfig } from "../lib/site-config";
-import { brandCss } from "../lib/brand";
+import { placeholderFields } from "../lib/content";
+import { brand, brandCss } from "../lib/brand";
 import { fontVariables } from "../lib/fonts";
 import { Header } from "../components/layout/Header";
 import { Footer } from "../components/layout/Footer";
 
 export const metadata: Metadata = baseMetadata;
+
+// Mobile baseline: browser bar matches the brand background, content can use
+// the full screen on notched phones (safe areas handled in globals.css), and
+// the on-screen keyboard resizes the page instead of covering form fields.
+// Zoom is never disabled (accessibility).
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: brand.colors.light.background },
+    { media: "(prefers-color-scheme: dark)", color: (brand.colors.dark ?? brand.colors.light).background },
+  ],
+};
 
 export default function RootLayout({
   children,
@@ -22,6 +38,8 @@ export default function RootLayout({
     >
       <head>
         <style dangerouslySetInnerHTML={{ __html: brandCss() }} />
+        {/* Read by scripts/launch-check.mjs; disappears once all content is filled in. */}
+        {placeholderFields.length > 0 && <meta name="evergreen:sample-content" content={placeholderFields.join(",")} />}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema()).replace(/</g, "\\u003c") }}
@@ -56,11 +74,13 @@ gtag('config', '${siteConfig.gaMeasurementId}');`,
         </main>
         <Footer />
         {/* One tiny delegated listener instead of hydrating components:
-            fires the GA4 lead event for any link with data-lead (tap-to-call,
-            booking buttons) and closes the mobile menu after a tap. */}
+            closes the mobile menu after a tap, and fires the GA4
+            generate_lead event (same shape as trackLead in lib/analytics.ts)
+            for links with data-lead / data-lead-type, plus ANY tel: or
+            mailto: link, even ones typed into page copy. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var s=a.getAttribute("data-lead");if(s&&window.gtag)window.gtag("event","generate_lead",{lead_source:s});var d=a.closest("details[data-menu]");if(d)d.open=false;});`,
+            __html: `document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var d=a.closest("details[data-menu]");if(d)d.open=false;var h=a.getAttribute("href")||"",s=a.getAttribute("data-lead"),t=a.getAttribute("data-lead-type")||(h.indexOf("tel:")===0?"call":h.indexOf("mailto:")===0?"email":"");if((s||t)&&window.gtag)window.gtag("event","generate_lead",{lead_source:s||t+"_link",lead_type:t||"other",site_id:${JSON.stringify(siteConfig.clientSlug).replace(/</g, "\\u003c")}});});`,
           }}
         />
       </body>

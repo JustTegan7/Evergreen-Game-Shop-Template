@@ -87,6 +87,20 @@ export const siteConfig = {
   // section sends people to the contact form instead.
   bookingUrl: "",
 
+  // Evergreen products. Growth + Elite plans include Juniper or Grove;
+  // Helcim online payments are Growth + Elite only. See docs/INTEGRATIONS.md.
+  integrations: {
+    // Juniper: booking. Turns every booking button into the client's Juniper
+    // booking page. embed: true also shows the booking page inside the site.
+    juniper: { enabled: false, bookingUrl: "", embed: false },
+    // Grove: CRM. Contact form leads are also sent to Grove
+    // (set GROVE_WEBHOOK_URL + GROVE_API_KEY in Vercel).
+    grove: { enabled: false },
+    // Helcim: online payments. paymentUrl = the client's Helcim hosted
+    // payment page or invoice link. Adds a "Pay online" link + section.
+    helcim: { enabled: false, paymentUrl: "", label: "Pay online" },
+  },
+
   // What the map shows. Blank = uses the street address, then the service area.
   mapQuery: "",
 

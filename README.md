@@ -31,7 +31,13 @@ Before launch, walk [`docs/SEO-CHECKLIST.md`](docs/SEO-CHECKLIST.md).
   Footer (contact, hours, Evergreen credit)
 - `components/ContactForm.tsx` validation, honeypot, GA4 lead event
 - `lib/leads.ts` email via Resend and/or webhook (Grove, Zapier)
-- `.github/workflows/ci.yml` lint + build on every PR
+- `lib/integrations.ts` Juniper booking, Grove CRM leads, Helcim payments
+  (switches in site-config, see `docs/INTEGRATIONS.md`)
+- `scripts/launch-check.mjs` + `lighthouserc.json` pre-launch checks
+- `.github/workflows/ci.yml` lint, types, build, launch check and
+  Lighthouse on every PR
+- Docs: `NEW-CLIENT-WORKFLOW`, `INTEGRATIONS`, `MONTHLY-REPORT`,
+  `UI-POLISH`, `SEO-CHECKLIST`
 - `AGENTS.md` build conventions for Claude/any coding agent
 
 ## Deploying

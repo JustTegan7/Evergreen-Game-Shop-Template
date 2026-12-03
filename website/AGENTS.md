@@ -21,10 +21,16 @@ This version has breaking changes — APIs, conventions, and file structure may 
   defined in `app/globals.css`.
 - Any lead-generating action (contact form submit, booking click, phone/email
   click) should fire the GA4 `generate_lead` event so conversion tracking is
-  consistent across builds. For links, use a plain `<a data-lead="source_name">`
-  (handled by the click script in `app/layout.tsx`, zero client JS). Call
-  `trackLead()` from `lib/analytics.ts` only inside components that are
-  already client-side (e.g. ContactForm).
+  consistent across builds. For links, use a plain
+  `<a data-lead="source_name" data-lead-type="call|form|booking|email|directions|payment">`
+  (handled by the click script in `app/layout.tsx`, zero client JS; tel: and
+  mailto: links are tracked automatically). Call `trackLead(source, type)`
+  from `lib/analytics.ts` only inside components that are already
+  client-side (e.g. ContactForm). Never invent new event names; see
+  `docs/MONTHLY-REPORT.md`.
+- Follow `docs/UI-POLISH.md` for motion and mobile: add `press` to tappable
+  things, only animate transform/opacity, never disable zoom.
+- Run `npm run build && npm run launch-check` before calling a client build done.
 - This template intentionally ships with NO database layer — most Evergreen
   client sites are static marketing sites. If a client genuinely needs one
   (bookings, accounts, inventory), add Prisma + Postgres back in deliberately

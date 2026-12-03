@@ -18,7 +18,7 @@ export function CallLink({
 }) {
   if (!siteConfig.phone) return null;
   return (
-    <a href={telHref(siteConfig.phone)} className={className} data-lead={source}>
+    <a href={telHref(siteConfig.phone)} className={className} data-lead={source} data-lead-type="call">
       {children ?? siteConfig.phone}
     </a>
   );

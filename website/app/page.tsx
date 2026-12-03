@@ -11,6 +11,8 @@ import { Faq } from "../components/sections/Faq";
 import { About } from "../components/sections/About";
 import { ServiceAreaMap } from "../components/sections/ServiceAreaMap";
 import { Booking } from "../components/sections/Booking";
+import { Payments } from "../components/sections/Payments";
+import { bookingUrl, paymentUrl } from "../lib/integrations";
 import { siteConfig } from "../lib/site-config";
 import { content } from "../lib/content";
 import type { SectionKey } from "../lib/presets/types";
@@ -27,6 +29,7 @@ const sections: Record<SectionKey, () => ReactNode> = {
   faq: () => <Faq />,
   about: () => <About />,
   map: () => <ServiceAreaMap />,
+  payments: () => <Payments />,
   contact: () => (
     <Section id="contact" eyebrow="Get in touch" heading="Contact us">
       <div className="mx-auto max-w-xl">
@@ -47,6 +50,11 @@ export default function Home() {
       ? { href: "#contact", label: "Contact us" }
       : null;
 
+  // Integrations add their sections automatically when switched on.
+  const keys = [...content.sections];
+  if ((bookingUrl() || content.cta.href === "#booking") && !keys.includes("booking")) keys.splice(Math.max(keys.indexOf("contact"), 0), 0, "booking");
+  if (paymentUrl() && !keys.includes("payments")) keys.splice(Math.max(keys.indexOf("contact"), 0), 0, "payments");
+
   return (
     <>
       <Hero
@@ -64,7 +72,7 @@ export default function Home() {
           </>
         }
       />
-      {content.sections.map((key) => (
+      {keys.map((key) => (
         <Fragment key={key}>{sections[key]()}</Fragment>
       ))}
     </>

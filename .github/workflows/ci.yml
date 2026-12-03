@@ -21,6 +21,17 @@ jobs:
           cache: npm
           cache-dependency-path: website/package-lock.json
 
-      - run: npm install
+      - run: npm ci
       - run: npm run lint
+      - run: npx tsc --noEmit
       - run: npm run build
+
+      # Placeholders, missing phone/reviews/hours, SEO basics.
+      # Warnings only on the template itself; blocks merges on client sites.
+      - name: Launch check
+        run: npm run launch-check
+
+      # Mobile Lighthouse, 3 runs. Fails on accessibility/SEO/best-practices
+      # regressions, warns on performance. Report link is in the step log.
+      - name: Lighthouse
+        run: npx --yes @lhci/cli@0.16.1 autorun

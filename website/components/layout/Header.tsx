@@ -28,8 +28,8 @@ const navLinks = [
 export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-background)]/90 backdrop-blur">
-      <Container className="flex h-16 items-center justify-between">
-        <Link href="/" className="font-semibold tracking-tight text-[var(--color-foreground)]">
+      <Container className="flex h-16 items-center justify-between gap-4">
+        <Link href="/" className="min-w-0 truncate font-semibold tracking-tight text-[var(--color-foreground)]">
           {brand.logo.src ? (
             <Image
               src={brand.logo.src}
@@ -56,10 +56,10 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-4">
           <CallLink
             source="header_call"
-            className="rounded-md bg-[var(--color-accent)] px-4 py-2 text-sm font-semibold text-[var(--color-accent-foreground)]"
+            className="press inline-flex min-h-11 items-center rounded-[var(--radius)] bg-[var(--color-accent)] px-4 text-sm font-semibold whitespace-nowrap text-[var(--color-accent-foreground)]"
           >
             <span className="sm:hidden">Call</span>
             <span className="hidden sm:inline">Call {siteConfig.phone}</span>
@@ -67,13 +67,13 @@ export function Header() {
 
           <details data-menu className="group md:hidden">
             <summary
-              className="flex h-11 w-11 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden"
+              className="press flex h-11 w-11 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden"
               aria-label="Menu"
             >
               <span aria-hidden="true">
-                <span className="block h-0.5 w-6 bg-[var(--color-foreground)] transition-transform group-open:translate-y-2 group-open:rotate-45" />
-                <span className="mt-1.5 block h-0.5 w-6 bg-[var(--color-foreground)] group-open:opacity-0" />
-                <span className="mt-1.5 block h-0.5 w-6 bg-[var(--color-foreground)] transition-transform group-open:-translate-y-2 group-open:-rotate-45" />
+                <span className="block h-0.5 w-6 bg-[var(--color-foreground)] transition-transform duration-200 ease-[var(--ease-out)] group-open:translate-y-2 group-open:rotate-45" />
+                <span className="mt-1.5 block h-0.5 w-6 bg-[var(--color-foreground)] transition-opacity duration-200 group-open:opacity-0" />
+                <span className="mt-1.5 block h-0.5 w-6 bg-[var(--color-foreground)] transition-transform duration-200 ease-[var(--ease-out)] group-open:-translate-y-2 group-open:-rotate-45" />
               </span>
             </summary>
             <nav
@@ -82,7 +82,7 @@ export function Header() {
             >
               <Container className="flex flex-col py-2">
                 {navLinks.map((link) => (
-                  <a key={link.href} href={link.href} className="py-3 text-sm">
+                  <a key={link.href} href={link.href} className="py-3 text-base">
                     {link.label}
                   </a>
                 ))}

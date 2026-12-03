@@ -23,7 +23,7 @@ export function Section({
 }) {
   return (
     <section id={id} className={`py-16 sm:py-24 ${className}`}>
-      <Container>
+      <Container reveal>
         {(eyebrow || heading || description) && (
           <div className="mx-auto mb-12 max-w-2xl text-center">
             {eyebrow && (

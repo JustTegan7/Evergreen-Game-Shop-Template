@@ -52,7 +52,7 @@ export function ContactForm({
       });
       const json = await res.json().catch(() => ({}));
       if (res.ok && json.ok) {
-        trackLead("contact_form");
+        trackLead("contact_form", "form");
         setStatus("success");
         form.reset();
       } else if (json.error === "invalid" && json.fields) {

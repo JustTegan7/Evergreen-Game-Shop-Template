@@ -1,5 +1,6 @@
 import "server-only";
 import { siteConfig } from "./site-config";
+import { groveConfigured } from "./integrations";
 
 /**
  * Lead delivery for the contact form. Server-only: API keys never reach
@@ -9,7 +10,9 @@ import { siteConfig } from "./site-config";
  *   CONTACT_TO_EMAIL    Where leads go (defaults to siteConfig.email)
  *   CONTACT_FROM_EMAIL  Sender, on a domain verified in Resend
  *                       (e.g. "Website <leads@clientdomain.com>")
- *   CONTACT_WEBHOOK_URL Optional: also POST each lead as JSON (Grove, Zapier...)
+ *   CONTACT_WEBHOOK_URL Optional: also POST each lead as JSON (Zapier, Make...)
+ *   GROVE_WEBHOOK_URL   Grove CRM lead endpoint (when integrations.grove is on)
+ *   GROVE_API_KEY       Sent as "Authorization: Bearer <key>" to Grove
  *
  * With nothing configured, the form tells visitors to call or email instead,
  * so a lead is never silently dropped.
@@ -48,7 +51,7 @@ export function validateLead(raw: unknown): { lead: Lead } | { errors: Record<st
 }
 
 export function deliveryConfigured() {
-  return Boolean((process.env.RESEND_API_KEY && toEmail()) || process.env.CONTACT_WEBHOOK_URL);
+  return Boolean((process.env.RESEND_API_KEY && toEmail()) || process.env.CONTACT_WEBHOOK_URL || groveConfigured());
 }
 
 function toEmail() {
@@ -105,6 +108,36 @@ export async function deliverLead(lead: Lead) {
         }),
       }).then((res) => {
         if (!res.ok) throw new Error(`Webhook ${res.status}`);
+      })
+    );
+  }
+
+  if (groveConfigured()) {
+    // Contract documented in docs/INTEGRATIONS.md so Grove can accept it as-is.
+    jobs.push(
+      fetch(process.env.GROVE_WEBHOOK_URL!, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(process.env.GROVE_API_KEY ? { Authorization: `Bearer ${process.env.GROVE_API_KEY}` } : {}),
+        },
+        body: JSON.stringify({
+          type: "lead.created",
+          site: siteConfig.clientSlug,
+          business: siteConfig.businessName,
+          submittedAt: new Date().toISOString(),
+          lead: {
+            name: lead.name,
+            email: lead.email,
+            phone: lead.phone || null,
+            interest: lead.service || null,
+            message: lead.message,
+            source: "website_contact_form",
+            page: lead.page || "/",
+          },
+        }),
+      }).then((res) => {
+        if (!res.ok) throw new Error(`Grove ${res.status}`);
       })
     );
   }

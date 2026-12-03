@@ -23,6 +23,17 @@ export function trackEvent(
   window.gtag("event", eventName, params);
 }
 
-export function trackLead(source: string) {
-  trackEvent("generate_lead", { lead_source: source });
+/**
+ * Every lead on every Evergreen site is ONE event, `generate_lead`, with:
+ *   lead_type   what kind: call | form | booking | email | directions | payment
+ *   lead_source which button/link (e.g. header_call, contact_form)
+ *   site_id     siteConfig.clientSlug
+ * Same names everywhere = the monthly report reads the same on every site.
+ * See docs/MONTHLY-REPORT.md. Links use data-lead / data-lead-type instead
+ * (handled by the click script in app/layout.tsx).
+ */
+export type LeadType = "call" | "form" | "booking" | "email" | "directions" | "payment";
+
+export function trackLead(source: string, type: LeadType) {
+  trackEvent("generate_lead", { lead_source: source, lead_type: type, site_id: siteConfig.clientSlug });
 }

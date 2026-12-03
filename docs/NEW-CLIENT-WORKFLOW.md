@@ -78,7 +78,11 @@ resend.com account, verify the client's domain, then set
 Redeploy after changing env vars.
 
 ## 9. Launch check
-Walk `docs/SEO-CHECKLIST.md`. Submit the contact form yourself and confirm
+Set `clientSlug` first (this switches the check to strict). Run
+`npm run build && npm run launch-check`, fix anything marked ✕, and walk
+`docs/SEO-CHECKLIST.md`. Every PR also runs it plus Lighthouse on GitHub.
+Integrations (Juniper, Grove, Helcim): `docs/INTEGRATIONS.md`.
+Analytics + monthly report setup: `docs/MONTHLY-REPORT.md`. Submit the contact form yourself and confirm
 the email arrives. Run the Evergreen free site check on the live URL.
 
 ## 10. Go live
