@@ -1,38 +1,41 @@
-import { ButtonHTMLAttributes, AnchorHTMLAttributes, ReactNode } from "react";
+import { Button as MantineButton, type ButtonProps as MantineButtonProps } from "@mantine/core";
+import { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
+/**
+ * Site buttons, built on Mantine's Button (brand colors/radius come from
+ * lib/theme.ts). "primary" = filled brand color, "secondary" = outlined.
+ * Extra Mantine props (leftSection, loading, fullWidth, size...) pass through.
+ */
 type Variant = "primary" | "secondary";
+const variantMap: Record<Variant, MantineButtonProps["variant"]> = { primary: "filled", secondary: "default" };
 
-const base =
-  "press inline-flex min-h-11 items-center justify-center rounded-[var(--radius)] px-5 py-2.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
-
-const variants: Record<Variant, string> = {
-  primary: "bg-[var(--color-accent)] text-[var(--color-accent-foreground)] hover:opacity-90",
-  secondary:
-    "border border-[var(--color-border)] text-[var(--color-foreground)] hover:bg-[var(--color-foreground)]/5",
-};
+type Shared = {
+  variant?: Variant;
+  children: ReactNode;
+  className?: string;
+} & Omit<MantineButtonProps, "variant" | "children" | "className">;
 
 export function Button({
   variant = "primary",
   children,
-  className = "",
   ...props
-}: { variant?: Variant; children: ReactNode; className?: string } & ButtonHTMLAttributes<HTMLButtonElement>) {
+}: Shared & Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof Shared | "color" | "style">) {
   return (
-    <button className={`${base} ${variants[variant]} ${className}`} {...props}>
+    <MantineButton variant={variantMap[variant]} {...props}>
       {children}
-    </button>
+    </MantineButton>
   );
 }
 
+/** A link that looks like a button. Keeps data-lead and other <a> attributes. */
 export function ButtonLink({
   variant = "primary",
   children,
-  className = "",
   ...props
-}: { variant?: Variant; children: ReactNode; className?: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
+}: Shared & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof Shared | "color" | "style">) {
   return (
-    <a className={`${base} ${variants[variant]} ${className}`} {...props}>
+    <MantineButton component="a" variant={variantMap[variant]} {...props}>
       {children}
-    </a>
+    </MantineButton>
   );
 }

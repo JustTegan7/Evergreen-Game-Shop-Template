@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { ColorSchemeScript, mantineHtmlProps } from "@mantine/core";
 import "./globals.css";
 import { baseMetadata } from "../lib/seo";
 import { localBusinessSchema } from "../lib/structured-data";
 import { siteConfig } from "../lib/site-config";
 import { placeholderFields } from "../lib/content";
 import { brand, brandCss } from "../lib/brand";
+import { MantineRoot } from "../components/MantineRoot";
+import { colorScheme } from "../lib/color-scheme";
 import { fontVariables } from "../lib/fonts";
 import { Header } from "../components/layout/Header";
 import { Footer } from "../components/layout/Footer";
@@ -35,9 +38,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      {...mantineHtmlProps}
       className={`${fontVariables} h-full antialiased`}
     >
       <head>
+        <ColorSchemeScript defaultColorScheme={colorScheme} forceColorScheme={colorScheme === "auto" ? undefined : colorScheme} />
         <style dangerouslySetInnerHTML={{ __html: brandCss() }} />
         {/* Read by scripts/launch-check.mjs; disappears once all content is filled in. */}
         {placeholderFields.length > 0 && <meta name="evergreen:sample-content" content={placeholderFields.join(",")} />}
@@ -69,12 +74,14 @@ gtag('config', '${siteConfig.gaMeasurementId}');`,
         >
           Skip to content
         </a>
+        <MantineRoot>
         <Header />
         <main id="main-content" className="flex-1">
           {children}
         </main>
         <Footer />
         <ActionBar />
+        </MantineRoot>
         {/* One tiny delegated listener instead of hydrating components:
             closes the mobile menu after a tap, and fires the GA4
             generate_lead event (same shape as trackLead in lib/analytics.ts)

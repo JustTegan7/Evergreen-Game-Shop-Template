@@ -1,5 +1,6 @@
 "use client";
 
+import { Button, TextInput } from "@mantine/core";
 import { useActionState, useEffect } from "react";
 import { subscribeAction, type FormState } from "../../app/shop-actions";
 import { trackLead } from "../../lib/analytics";
@@ -17,25 +18,24 @@ export function SubscribeForm({ source, id = "subscribe" }: { source: string; id
       <div className="absolute -left-[9999px]" aria-hidden="true">
         <input name="company_website" tabIndex={-1} autoComplete="off" />
       </div>
-      <label htmlFor={`${id}-email`} className="text-sm font-medium">
-        Get event + release alerts
-      </label>
-      <div className="flex gap-2">
-        <input
+      <div className="flex items-end gap-2">
+        <TextInput
           id={`${id}-email`}
           name="email"
           type="email"
           inputMode="email"
           autoComplete="email"
           required
+          withAsterisk={false}
+          label="Get event + release alerts"
           defaultValue={state.values?.email}
-          aria-invalid={state.status === "error" || undefined}
+          error={state.status === "error" ? true : undefined}
           placeholder="you@email.com"
-          className="min-h-11 min-w-0 flex-1 rounded-[min(var(--radius),12px)] border border-[var(--color-border)] bg-[var(--color-background)] px-3 text-base"
+          className="min-w-0 flex-1"
         />
-        <button disabled={pending} className="press min-h-11 shrink-0 rounded-[var(--radius)] bg-[var(--color-accent)] px-4 text-sm font-semibold text-[var(--color-accent-foreground)]">
-          {pending ? "..." : "Sign up"}
-        </button>
+        <Button type="submit" loading={pending} loaderProps={{ type: "dots" }} className="shrink-0">
+          Sign up
+        </Button>
       </div>
       <div aria-live="polite">{state.status === "error" && <p role="alert" className="text-sm text-red-500">{state.message}</p>}</div>
     </form>
