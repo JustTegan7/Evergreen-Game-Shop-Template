@@ -38,6 +38,13 @@ This version has breaking changes — APIs, conventions, and file structure may 
   from `lib/analytics.ts` only inside components that are already
   client-side (e.g. ContactForm). Never invent new event names; see
   `docs/MONTHLY-REPORT.md`.
+- UI is built on Mantine (v9) + Tailwind. Mantine's theme is generated from
+  `lib/brand.ts` in `lib/theme.ts` (dark-only brands get a matching dark
+  scheme automatically), so never hardcode colors in Mantine props. Reach for
+  Mantine components (Accordion, Drawer, inputs, Badge, SegmentedControl...)
+  before hand-rolling interactive UI. Tailwind classes override Mantine styles
+  (CSS layer order in `app/globals.css`). In server components use flat
+  exports (`AccordionItem`), not `Accordion.Item`.
 - Follow `docs/UI-POLISH.md` for motion and mobile: add `press` to tappable
   things, only animate transform/opacity, never disable zoom.
 - Run `npm run build && npm run launch-check` before calling a client build done.

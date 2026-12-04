@@ -1,4 +1,13 @@
-@import "tailwindcss";
+/*
+ * Layer order: Mantine sits under Tailwind utilities, so a Tailwind class
+ * on a Mantine component always wins, and Tailwind's reset never fights
+ * Mantine's component styles.
+ */
+@layer theme, base, mantine, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@mantine/core/styles.layer.css";
 
 /*
  * Colors and radius come from lib/brand.ts, fonts from lib/fonts.ts
@@ -85,6 +94,31 @@ h3 {
 .press:active {
   transform: scale(0.97);
 }
+/* Same squeeze for every Mantine button/control (replaces Mantine's 1px nudge). */
+@layer components {
+  .mantine-active {
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+  .mantine-active:active {
+    transform: scale(0.97);
+  }
+  /* Gentle entrance for the hero. Transitions + @starting-style, no JS. */
+  .enter {
+    transition:
+      opacity 500ms var(--ease-out),
+      transform 500ms var(--ease-out);
+    @starting-style {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .enter-1 { transition-delay: 40ms; }
+  .enter-2 { transition-delay: 110ms; }
+  .enter-3 { transition-delay: 170ms; }
+}
 
 /* ---------- Section entrance ---------- */
 /* Sections fade + rise slightly as they scroll in. Pure CSS (scroll-driven),
@@ -147,8 +181,15 @@ details[open]::details-content {
   html {
     scroll-behavior: auto;
   }
-  .press:active {
+  .press:active,
+  .mantine-active:active {
     transform: none;
+  }
+  .enter {
+    transform: none !important;
+    @starting-style {
+      transform: none;
+    }
   }
   @keyframes reveal {
     from {

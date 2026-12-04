@@ -1,5 +1,6 @@
 "use client";
 
+import { Alert, Button, Checkbox, NativeSelect, Paper, Textarea, TextInput } from "@mantine/core";
 import { useActionState, useEffect, useRef } from "react";
 import type { FormState } from "../../app/shop-actions";
 import { trackLead, type LeadType } from "../../lib/analytics";
@@ -12,9 +13,6 @@ export type ExtraField = {
   required?: boolean;
   placeholder?: string;
 };
-
-const input =
-  "min-h-11 w-full rounded-[min(var(--radius),12px)] border border-[var(--color-border)] bg-[var(--color-background)] px-3 py-2 text-base aria-[invalid=true]:border-red-500";
 
 /**
  * One form component for every public game-shop form. Name + email
@@ -56,9 +54,9 @@ export function ShopForm({
 
   if (state.status === "ok") {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="rounded-[min(var(--radius),16px)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 text-center font-semibold outline-none">
+      <Paper ref={statusRef} tabIndex={-1} role="status" withBorder p="lg" className="enter bg-[var(--color-surface)] text-center font-semibold outline-none">
         {state.message}
-      </div>
+      </Paper>
     );
   }
 
@@ -67,18 +65,7 @@ export function ShopForm({
   const id = (n: string) => `${idPrefix}-${n}`;
   const err = state.fields ?? {};
   const val = state.values ?? {};
-  const fieldProps = (n: string) => ({
-    id: id(n),
-    name: n,
-    "aria-invalid": err[n] ? true : undefined,
-    "aria-describedby": err[n] ? id(`${n}-err`) : undefined,
-  });
-  const errorText = (n: string) =>
-    err[n] && (
-      <p id={id(`${n}-err`)} className="text-sm text-red-500">
-        {err[n]}
-      </p>
-    );
+  const optional = <span className="font-normal opacity-60">(optional)</span>;
 
   return (
     // key: remount after each submit so defaultValue restores what was typed
@@ -87,58 +74,63 @@ export function ShopForm({
         <input key={k} type="hidden" name={k} value={v} />
       ))}
       <div className={`grid gap-4 ${phone ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor={id("name")} className="text-sm font-medium">Name</label>
-          <input {...fieldProps("name")} defaultValue={val.name} autoComplete="name" required className={input} />
-          {errorText("name")}
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor={id("email")} className="text-sm font-medium">Email</label>
-          <input {...fieldProps("email")} defaultValue={val.email} type="email" inputMode="email" autoComplete="email" required className={input} />
-          {errorText("email")}
-        </div>
+        <TextInput id={id("name")} name="name" label="Name" defaultValue={val.name} autoComplete="name" required withAsterisk={false} error={err.name} />
+        <TextInput
+          id={id("email")}
+          name="email"
+          label="Email"
+          defaultValue={val.email}
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          required
+          withAsterisk={false}
+          error={err.email}
+        />
         {phone && (
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor={id("phone")} className="text-sm font-medium">
-              Phone <span className="font-normal opacity-60">(optional)</span>
-            </label>
-            <input {...fieldProps("phone")} defaultValue={val.phone} type="tel" inputMode="tel" autoComplete="tel" className={input} />
-            {errorText("phone")}
-          </div>
+          <TextInput
+            id={id("phone")}
+            name="phone"
+            label={<>Phone {optional}</>}
+            defaultValue={val.phone}
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            error={err.phone}
+          />
         )}
       </div>
 
       {fields.map((fld, i) => {
         const n = `d:${fld.label}`;
-        const fid = id(`f${i}`);
-        return (
-          <div key={fld.label} className="flex flex-col gap-1.5">
-            <label htmlFor={fid} className="text-sm font-medium">
-              {fld.label} {!fld.required && <span className="font-normal opacity-60">(optional)</span>}
-            </label>
-            {fld.type === "textarea" ? (
-              <textarea id={fid} name={n} defaultValue={val[n]} rows={4} required={fld.required} placeholder={fld.placeholder} className={input} />
-            ) : fld.type === "select" ? (
-              <select id={fid} name={n} required={fld.required} defaultValue={val[n] ?? ""} className={input}>
-                <option value="" disabled>
-                  Choose one
-                </option>
-                {fld.options?.map((o) => (
-                  <option key={o}>{o}</option>
-                ))}
-              </select>
-            ) : (
-              <input id={fid} name={n} defaultValue={val[n]} type={fld.type ?? "text"} required={fld.required} placeholder={fld.placeholder} className={input} />
-            )}
-          </div>
+        const common = {
+          id: id(`f${i}`),
+          name: n,
+          label: (
+            <>
+              {fld.label} {!fld.required && optional}
+            </>
+          ),
+          required: fld.required,
+          withAsterisk: false,
+          error: err[n],
+        };
+        return fld.type === "textarea" ? (
+          <Textarea key={fld.label} {...common} defaultValue={val[n]} autosize minRows={4} maxRows={10} placeholder={fld.placeholder} />
+        ) : fld.type === "select" ? (
+          <NativeSelect
+            key={fld.label}
+            {...common}
+            defaultValue={val[n] ?? ""}
+            data={[{ value: "", label: "Choose one", disabled: true }, ...(fld.options ?? [])]}
+          />
+        ) : (
+          <TextInput key={fld.label} {...common} defaultValue={val[n]} type={fld.type ?? "text"} placeholder={fld.placeholder} />
         );
       })}
 
       {subscribeOption && (
-        <label className="flex min-h-11 items-center gap-3 text-sm">
-          <input type="checkbox" name="subscribe" defaultChecked className="h-5 w-5 shrink-0" />
-          Email me about new events and releases
-        </label>
+        <Checkbox name="subscribe" defaultChecked size="md" label="Email me about new events and releases" className="min-h-11 content-center" />
       )}
 
       {/* Honeypot: hidden from people, bots often fill it */}
@@ -147,18 +139,15 @@ export function ShopForm({
         <input id={id("hp")} name="company_website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <button
-        disabled={pending}
-        className="press inline-flex min-h-11 items-center justify-center rounded-[var(--radius)] bg-[var(--color-accent)] px-5 text-sm font-semibold text-[var(--color-accent-foreground)] disabled:opacity-60"
-      >
-        {pending ? "Sending..." : submitLabel}
-      </button>
+      <Button type="submit" loading={pending} loaderProps={{ type: "dots" }}>
+        {submitLabel}
+      </Button>
 
       <div ref={statusRef} tabIndex={-1} aria-live="polite" className="outline-none">
         {state.status === "error" && (
-          <p role="alert" className="text-sm text-red-500">
+          <Alert role="alert" color="red" variant="light">
             {state.message}
-          </p>
+          </Alert>
         )}
       </div>
     </form>

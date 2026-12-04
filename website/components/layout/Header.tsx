@@ -3,12 +3,12 @@ import Link from "next/link";
 import { Container } from "./Container";
 import { siteConfig } from "../../lib/site-config";
 import { CallLink } from "../CallLink";
+import { MobileMenu } from "./MobileMenu";
+import { telHref } from "../../lib/format";
 import { brand } from "../../lib/brand";
 import { mainNav, moreNav } from "../../lib/nav";
 
-// Server component on purpose: no React state, so it ships zero JS.
-// The mobile menu is a native <details>; the click script in app/layout.tsx
-// closes it when a link is tapped.
+// Server component; only the phone menu (MobileMenu, a Mantine Drawer) is client-side.
 export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-background)]/90 backdrop-blur">
@@ -49,30 +49,7 @@ export function Header() {
             <span className="hidden xl:inline">Call {siteConfig.phone}</span>
           </CallLink>
 
-          <details data-menu className="group lg:hidden">
-            <summary
-              className="press flex h-11 w-11 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden"
-              aria-label="Menu"
-            >
-              <span aria-hidden="true">
-                <span className="block h-0.5 w-6 bg-[var(--color-foreground)] transition-transform duration-200 ease-[var(--ease-out)] group-open:translate-y-2 group-open:rotate-45" />
-                <span className="mt-1.5 block h-0.5 w-6 bg-[var(--color-foreground)] transition-opacity duration-200 group-open:opacity-0" />
-                <span className="mt-1.5 block h-0.5 w-6 bg-[var(--color-foreground)] transition-transform duration-200 ease-[var(--ease-out)] group-open:-translate-y-2 group-open:-rotate-45" />
-              </span>
-            </summary>
-            <nav
-              aria-label="Mobile"
-              className="absolute inset-x-0 top-16 border-b border-t border-[var(--color-border)] bg-[var(--color-background)]"
-            >
-              <Container className="flex flex-col py-2">
-                {[...mainNav, ...moreNav].map((link) => (
-                  <Link key={link.href} href={link.href} className="py-3 text-base">
-                    {link.label}
-                  </Link>
-                ))}
-              </Container>
-            </nav>
-          </details>
+          <MobileMenu links={[...mainNav, ...moreNav]} phone={siteConfig.phone} phoneHref={siteConfig.phone ? telHref(siteConfig.phone) : undefined} />
         </div>
       </Container>
     </header>

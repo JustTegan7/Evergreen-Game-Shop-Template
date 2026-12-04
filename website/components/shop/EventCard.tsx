@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Badge } from "@mantine/core";
 import type { ShopEvent } from "../../lib/shop-data";
 import { formatTime } from "../../lib/time";
 import { shopConfig, gameInfo } from "../../lib/shop-config";
@@ -20,7 +21,7 @@ export function EventCard({ event }: { event: ShopEvent }) {
   return (
     <Link
       href={`/events/${event.slug}`}
-      className="press group flex gap-4 rounded-[min(var(--radius),20px)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 hover:border-[var(--color-accent)]"
+      className="press group flex gap-4 rounded-[min(var(--radius),20px)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--color-accent)]"
       style={{ borderLeft: `4px solid ${gameInfo(event.game).color}` }}
     >
       <div className="flex w-14 shrink-0 flex-col items-center justify-center rounded-[min(var(--radius),12px)] bg-[var(--color-background)] py-2 text-center leading-tight">
@@ -32,11 +33,17 @@ export function EventCard({ event }: { event: ShopEvent }) {
         <div className="flex flex-wrap items-center gap-2">
           <GameChip game={event.game} />
           {event.beginner && (
-            <span className="rounded-full bg-[var(--color-accent)]/15 px-2.5 py-0.5 text-xs font-semibold text-[var(--color-accent)]">Beginner friendly</span>
+            <Badge variant="light" radius="xl" tt="none">
+              Beginner friendly
+            </Badge>
           )}
-          {event.sample && <span className="rounded-full border border-dashed border-[var(--color-border)] px-2 py-0.5 text-xs opacity-70" data-sample="true">Sample</span>}
+          {event.sample && (
+            <Badge variant="outline" color="gray" radius="xl" tt="none" className="border-dashed opacity-70" data-sample="true">
+              Sample
+            </Badge>
+          )}
         </div>
-        <h3 className="mt-1.5 font-semibold [overflow-wrap:anywhere] group-hover:underline">{event.title}</h3>
+        <h3 className="mt-1.5 font-semibold [overflow-wrap:anywhere] [@media(hover:hover)_and_(pointer:fine)]:group-hover:underline">{event.title}</h3>
         <p className="mt-0.5 text-sm opacity-75">
           {formatTime(event.startsAt)} · {event.fee}
           {event.format && ` · ${event.format}`}

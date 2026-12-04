@@ -1,3 +1,4 @@
+import { Rating, SimpleGrid } from "@mantine/core";
 import { siteConfig } from "../../lib/site-config";
 import { Section } from "./Section";
 import { Card } from "../ui/Card";
@@ -7,13 +8,11 @@ export function Reviews() {
   if (!siteConfig.reviews.length) return null;
   return (
     <Section id="reviews" eyebrow="Reviews" heading="What customers say">
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
         {siteConfig.reviews.map((r, i) => (
           <Card key={i}>
             <figure className="[overflow-wrap:anywhere]">
-              <p aria-hidden="true" className="text-[var(--color-accent)]">
-                ★★★★★
-              </p>
+              <Rating value={5} readOnly color="var(--color-accent)" aria-label="5 out of 5 stars" />
               <blockquote className="mt-3 text-[var(--color-foreground)]/80">&ldquo;{r.quote}&rdquo;</blockquote>
               <figcaption className="mt-4 text-sm font-semibold">
                 {r.name}
@@ -22,7 +21,7 @@ export function Reviews() {
             </figure>
           </Card>
         ))}
-      </div>
+      </SimpleGrid>
       {siteConfig.googleReviewsUrl && (
         <p className="mt-8 text-center text-sm">
           <a href={siteConfig.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="underline">

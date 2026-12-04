@@ -1,11 +1,11 @@
+import { Card as MantineCard } from "@mantine/core";
 import { ReactNode } from "react";
 
+/** Brand card on Mantine's Card: surface color, border, radius capped at 24px (lib/theme.ts). */
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div
-      className={`rounded-[min(var(--radius),24px)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 ${className}`}
-    >
+    <MantineCard className={`bg-[var(--color-surface)] ${className}`} bd="1px solid var(--color-border)">
       {children}
-    </div>
+    </MantineCard>
   );
 }

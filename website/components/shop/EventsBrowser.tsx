@@ -1,5 +1,6 @@
 "use client";
 
+import { Button, SegmentedControl } from "@mantine/core";
 import { useMemo, useState } from "react";
 import type { ShopEvent } from "../../lib/shop-data";
 
@@ -23,34 +24,37 @@ export function EventsBrowser({
   const shown = events.filter((e) => game === "all" || e.game === game);
   const present = games.filter((g) => events.some((e) => e.game === g.key));
 
-  const chip = (active: boolean) =>
-    `press min-h-11 rounded-full border px-4 text-sm font-medium ${active ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-accent-foreground)]" : "border-[var(--color-border)]"}`;
-
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-center gap-2">
         <div role="group" aria-label="Filter by game" className="flex flex-wrap gap-2">
-          <button className={chip(game === "all")} aria-pressed={game === "all"} onClick={() => setGame("all")}>
-            All games
-          </button>
-          {present.map((g) => (
-            <button key={g.key} className={chip(game === g.key)} aria-pressed={game === g.key} onClick={() => setGame(g.key)}>
-              {g.name}
-            </button>
-          ))}
-        </div>
-        <div role="group" aria-label="View" className="ml-auto flex gap-1 rounded-full border border-[var(--color-border)] p-1">
-          {(["list", "calendar"] as const).map((v) => (
-            <button
-              key={v}
-              aria-pressed={view === v}
-              onClick={() => setView(v)}
-              className={`press min-h-9 rounded-full px-4 text-sm capitalize ${view === v ? "bg-[var(--color-foreground)] text-[var(--color-background)]" : ""}`}
+          {[{ key: "all", name: "All games" }, ...present].map((g) => (
+            <Button
+              key={g.key}
+              size="sm"
+              radius="xl"
+              variant={game === g.key ? "filled" : "default"}
+              aria-pressed={game === g.key}
+              onClick={() => setGame(g.key)}
+              className="min-h-11"
             >
-              {v}
-            </button>
+              {g.name}
+            </Button>
           ))}
         </div>
+        <SegmentedControl
+          aria-label="View"
+          className="ml-auto"
+          radius="xl"
+          value={view}
+          onChange={(v) => setView(v as "list" | "calendar")}
+          data={[
+            { value: "list", label: "List" },
+            { value: "calendar", label: "Calendar" },
+          ]}
+          transitionDuration={180}
+          transitionTimingFunction="var(--ease-out)"
+        />
       </div>
 
       {shown.length === 0 && <p className="opacity-70">No upcoming events for this game yet.</p>}
@@ -96,13 +100,13 @@ function MonthGrid({
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
-        <button className="press min-h-11 px-3 text-sm underline disabled:opacity-40" disabled={offset === 0} onClick={() => setOffset((o) => o - 1)}>
+        <Button variant="subtle" size="sm" disabled={offset === 0} onClick={() => setOffset((o) => o - 1)}>
           ← Prev
-        </button>
+        </Button>
         <p className="font-semibold">{label}</p>
-        <button className="press min-h-11 px-3 text-sm underline" disabled={offset >= 3} onClick={() => setOffset((o) => o + 1)}>
+        <Button variant="subtle" size="sm" disabled={offset >= 3} onClick={() => setOffset((o) => o + 1)}>
           Next →
-        </button>
+        </Button>
       </div>
       <div className="grid grid-cols-7 gap-1 text-center text-xs opacity-70" aria-hidden="true">
         {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
@@ -120,7 +124,7 @@ function MonthGrid({
               <ul className="mt-0.5 space-y-0.5">
                 {(byDay.get(c) ?? []).map((e) => (
                   <li key={e.slug}>
-                    <a href={`/events/${e.slug}`} className="flex items-center gap-1 rounded px-0.5 text-[11px] leading-tight hover:underline" title={e.title}>
+                    <a href={`/events/${e.slug}`} className="flex items-center gap-1 rounded px-0.5 text-[11px] leading-tight [@media(hover:hover)_and_(pointer:fine)]:hover:underline" title={e.title}>
                       <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: color(e.game) }} />
                       <span className="hidden truncate sm:inline">{e.title}</span>
                       <span className="sr-only sm:hidden">{e.title}</span>

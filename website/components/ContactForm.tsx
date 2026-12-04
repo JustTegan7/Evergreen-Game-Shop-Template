@@ -1,14 +1,12 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { Alert, NativeSelect, Paper, Textarea, TextInput } from "@mantine/core";
 import { Button } from "./ui/Button";
 import { trackLead } from "../lib/analytics";
 
 type Status = "idle" | "submitting" | "success" | "error" | "not_configured" | "rate_limited";
 type FieldErrors = Partial<Record<"name" | "email" | "phone" | "message", string>>;
-
-const inputClass =
-  "min-h-11 w-full rounded-[min(var(--radius),12px)] border border-[var(--color-border)] bg-[var(--color-background)] px-3 py-2 text-base aria-[invalid=true]:border-red-600";
 
 /**
  * Contact form: posts to /api/contact (app/api/contact/route.ts), which
@@ -70,78 +68,64 @@ export function ContactForm({
 
   if (status === "success") {
     return (
-      <div role="status" className="rounded-[min(var(--radius),24px)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 text-center">
+      <Paper role="status" withBorder p="xl" className="enter bg-[var(--color-surface)] text-center">
         <p className="font-semibold">Thanks, your message is on its way.</p>
         <p className="mt-1 text-sm text-[var(--color-foreground)]/70">We&apos;ll get back to you soon.</p>
-      </div>
+      </Paper>
     );
   }
 
-  const field = (name: keyof FieldErrors) => ({
-    id: name,
-    name,
-    "aria-invalid": errors[name] ? true : undefined,
-    "aria-describedby": errors[name] ? `${name}-error` : undefined,
-  });
-  const err = (name: keyof FieldErrors) =>
-    errors[name] && (
-      <p id={`${name}-error`} className="text-sm text-red-600">
-        {errors[name]}
-      </p>
-    );
   const fallback = [phone && `call ${phone}`, email && `email ${email}`].filter(Boolean).join(" or ");
+  const optional = <span className="font-normal text-[var(--color-foreground)]/60">(optional)</span>;
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="name" className="text-sm font-medium">
-          Name
-        </label>
-        <input {...field("name")} type="text" autoComplete="name" required className={inputClass} />
-        {err("name")}
-      </div>
+      <TextInput id="name" name="name" label="Name" autoComplete="name" required withAsterisk={false} error={errors.name} />
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="email" className="text-sm font-medium">
-            Email
-          </label>
-          <input {...field("email")} type="email" autoComplete="email" inputMode="email" required className={inputClass} />
-          {err("email")}
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="phone" className="text-sm font-medium">
-            Phone <span className="font-normal text-[var(--color-foreground)]/60">(optional)</span>
-          </label>
-          <input {...field("phone")} type="tel" autoComplete="tel" inputMode="tel" className={inputClass} />
-          {err("phone")}
-        </div>
+        <TextInput
+          id="email"
+          name="email"
+          type="email"
+          label="Email"
+          autoComplete="email"
+          inputMode="email"
+          required
+          withAsterisk={false}
+          error={errors.email}
+        />
+        <TextInput
+          id="phone"
+          name="phone"
+          type="tel"
+          label={<>Phone {optional}</>}
+          autoComplete="tel"
+          inputMode="tel"
+          error={errors.phone}
+        />
       </div>
 
       {services.length > 0 && (
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="service" className="text-sm font-medium">
-            What do you need? <span className="font-normal text-[var(--color-foreground)]/60">(optional)</span>
-          </label>
-          <select id="service" name="service" defaultValue="" className={inputClass}>
-            <option value="">Choose one</option>
-            {services.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-            <option value="Something else">Something else</option>
-          </select>
-        </div>
+        <NativeSelect
+          id="service"
+          name="service"
+          defaultValue=""
+          label={<>What do you need? {optional}</>}
+          data={[{ value: "", label: "Choose one" }, ...services, "Something else"]}
+        />
       )}
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="message" className="text-sm font-medium">
-          Message
-        </label>
-        <textarea {...field("message")} required rows={4} className={inputClass} />
-        {err("message")}
-      </div>
+      <Textarea
+        id="message"
+        name="message"
+        label="Message"
+        required
+        withAsterisk={false}
+        autosize
+        minRows={4}
+        maxRows={10}
+        error={errors.message}
+      />
 
       {/* Honeypot: hidden from people, bots often fill it */}
       <div className="absolute -left-[9999px]" aria-hidden="true">
@@ -149,26 +133,26 @@ export function ContactForm({
         <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <Button type="submit" disabled={status === "submitting"}>
-        {status === "submitting" ? "Sending..." : "Send message"}
+      <Button type="submit" loading={status === "submitting"} loaderProps={{ type: "dots" }}>
+        Send message
       </Button>
 
       <div aria-live="polite">
         {status === "error" && (
-          <p role="alert" className="text-sm text-red-600">
+          <Alert role="alert" color="red" variant="light">
             Something went wrong sending your message. Please try again{fallback ? `, or ${fallback}` : ""}.
-          </p>
+          </Alert>
         )}
         {status === "rate_limited" && (
-          <p role="alert" className="text-sm text-red-600">
+          <Alert role="alert" color="red" variant="light">
             Too many messages in a short time. Please wait a few minutes{fallback ? `, or ${fallback}` : ""}.
-          </p>
+          </Alert>
         )}
         {status === "not_configured" && (
-          <p role="alert" className="text-sm">
+          <Alert role="alert" variant="light">
             Our online form isn&apos;t accepting messages yet.{" "}
             {fallback ? `Please ${fallback} and we'll help you right away.` : "Please reach out by phone or email."}
-          </p>
+          </Alert>
         )}
       </div>
     </form>
